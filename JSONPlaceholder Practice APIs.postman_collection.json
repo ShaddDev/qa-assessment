@@ -1,0 +1,226 @@
+{
+	"info": {
+		"_postman_id": "5eb85b77-cb47-403c-9946-10c8ecacfe1d",
+		"name": "JSONPlaceholder Practice APIs",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "29359459"
+	},
+	"item": [
+		{
+			"name": "New Request",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Validate status code is 200\",()=>{",
+							"    pm.response.to.have.status(200)",
+							"})",
+							"",
+							"// pm.test(\"Each user has an email\", ()=>{",
+							"//     const jsonData = pm.response.json()",
+							"//     jsonData.forEach(u => {pm.expect(u.email).to.be.a(\"string\")",
+							"//     })",
+							"// })",
+							"",
+							"pm.test(\"Validate test length\", ()=>{",
+							"    const jsonData = pm.response.json()",
+							"",
+							"    jsonData.forEach (user=>{",
+							"    pm.expect(user.email).to.be.a('string')",
+							"    pm.expect(user.email.length).to.be.greaterThan(5)",
+							"    })",
+							"",
+							"})",
+							"",
+							"",
+							"",
+							"",
+							"",
+							"",
+							"",
+							"",
+							"pm.test('All comments belong to post 1',()=>{",
+							"    const data = pm.response.json()",
+							"    data.forEach(c =>{pm.expect(c.postId).to.eql(1)})",
+							"})"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "https://jsonplaceholder.typicode.com/comments?postId=1",
+					"protocol": "https",
+					"host": [
+						"jsonplaceholder",
+						"typicode",
+						"com"
+					],
+					"path": [
+						"comments"
+					],
+					"query": [
+						{
+							"key": "postId",
+							"value": "1"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "New Request",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Each user has an email\",()=>{",
+							"const jsonData = (user =>{",
+							"    pm.expect(user.email).to.be.eq(5)",
+							"})",
+							"})"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n\"postId\": 1,\n\"id\": 1,\n\"name\": \"Shad\",\n\"email\": \"Eliseo@gardner.biz\",\n\"body\": \"laudantium enim quasi est quidem magnam voluptate ipsam eos\\ntempora quo necessitatibus\\ndolor quam autem quasi\\nreiciendis et nam sapiente accusantium\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "https://jsonplaceholder.typicode.com/u",
+					"protocol": "https",
+					"host": [
+						"jsonplaceholder",
+						"typicode",
+						"com"
+					],
+					"path": [
+						"u"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "New Request",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Validate 200 response code\",()=>{",
+							"    pm.response.to.have.status(200)",
+							"})",
+							"",
+							"pm.test(\"Validate response is an array\",()=>{",
+							"    pm.expect(pm.response.json()).to.be.an('array')",
+							"})",
+							"",
+							"pm.test(\"Validate user has email\",()=>{",
+							"    const dataEmail = pm.response.json();",
+							"    dataEmail.forEach(user =>{",
+							"        pm.expect(user.email).to.be.a(\"string\")",
+							"    })",
+							"})",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "https://jsonplaceholder.typicode.com/",
+					"protocol": "https",
+					"host": [
+						"jsonplaceholder",
+						"typicode",
+						"com"
+					],
+					"path": [
+						""
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "New Request",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 201\",()=>{",
+							"    pm.response.to.have.status(201)",
+							"})",
+							"",
+							"pm.test(\"whatever\",()=>{",
+							"    const hey = pm.response.json",
+							"    data.forEach(hey => {pm.expect(hey.comments).to.eql(10)",
+							"    })",
+							"})"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n\"id\": 1,\n\"name\": \"Shad\",\n\"username\": \"Bret\",\n\"email\": \"Sincere@april.biz\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseURL}}/users",
+					"host": [
+						"{{baseURL}}"
+					],
+					"path": [
+						"users"
+					]
+				}
+			},
+			"response": []
+		}
+	],
+	"variable": [
+		{
+			"key": "baseURL",
+			"value": "",
+			"type": "default"
+		}
+	]
+}
